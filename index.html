@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Dhirawat | Applied Mathematics and Fluid Mechanics</title>
+<meta name="description" content="Kiran Dhirawat, PhD scholar in Mathematics at SVNIT Surat, working on magnetohydrodynamic and electroosmotic flows, hybrid nanofluids and numerical methods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0c2730;--deep2:#143a45;--foam:#e9f2f0;--mist:#a9c4c5;--ink:#14313a;--soft:#4d666d;--paper:#f4f7f6;--line:#cbd8d6;--copper:#a04a1f;--glow:#f0935a;--water:#2d7783;--aqua:#6cc3c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--copper);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,li:focus-visible,canvas:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+header{background:var(--deep);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding-top:12px;padding-bottom:12px}
+.brand{font:600 1.2rem Spectral,Georgia,serif;color:var(--foam);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;border-color:var(--glow)}
+.js .page{display:none}
+.js .page.on{display:block;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* home */
+#home{background:var(--deep);color:var(--foam);overflow:hidden}
+.hero{position:relative;min-height:min(620px,calc(100vh - 60px));display:flex;align-items:center;padding:56px 0}
+.hero canvas{position:absolute;width:760px;height:760px;right:-190px;top:50%;margin-top:-380px}
+.hero .txt{position:relative;max-width:560px}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--glow);margin-bottom:20px;display:block}
+.hero h1{font-size:clamp(3rem,7.5vw,5.4rem);color:#fff}
+.role{font-size:1.15rem;color:var(--mist);margin:16px 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+.btns a{color:var(--foam)}
+.btns .cv{background:var(--glow);color:#2a1206;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:4px}
+.btns .cv:hover{background:#ffab78}
+.tiles{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;padding-bottom:64px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:20px 22px;border-radius:6px;background:var(--deep2);color:#fff;text-decoration:none;overflow:hidden}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s ease-out}
+.tile:hover svg{transform:scale(1.06)}
+.tile::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,var(--deep2) 62%)}
+.tile span{position:relative;z-index:1}
+.tile b{position:relative;z-index:1;font:600 1.55rem/1.2 Spectral,Georgia,serif}
+.tile span{color:var(--mist);font-size:.95rem}
+/* inner pages */
+.top{padding:56px 0 32px}
+.top h2{font-size:clamp(2.2rem,5vw,3.3rem);margin-bottom:14px}
+.top p{color:var(--soft);font-size:1.08rem;margin:0}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.study:nth-child(odd) .fig{order:2}
+.study h3{font:600 1.6rem/1.2 Spectral,Georgia,serif;margin:0 0 12px}
+.study>*{min-width:0}
+.fig{background:var(--deep);border-radius:8px;overflow:hidden;color:var(--foam)}
+.fig canvas{display:block;width:100%;height:340px;touch-action:none}
+#flow,#nano,#rheo{touch-action:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:var(--deep2);font-size:.94rem}
+.ctl input{flex:1;min-width:120px;accent-color:var(--glow)}
+.note{font-size:.9rem;color:var(--soft);margin:0}
+button{font:inherit;font-size:.94rem;cursor:pointer;border-radius:4px;padding:6px 13px;border:1px solid}
+.ctl button{background:none;border-color:#3f6872;color:var(--foam)}
+.ctl button[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#2a1206}
+.filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filter button{background:none;border-color:var(--line);color:var(--ink)}
+.filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+ol,ul{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.pubs li[hidden]{display:none}
+.yr{font:600 1.45rem/1.25 Spectral,Georgia,serif;color:var(--water)}
+.yr small{display:block;font:400 .9rem "IBM Plex Sans",system-ui,sans-serif;color:var(--soft)}
+.meta{display:block;color:var(--soft)}
+.pubs a{font-weight:500}
+.talks{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:start;padding-bottom:64px}
+.map{background:var(--deep);border-radius:8px;position:sticky;top:84px}
+.map svg{display:block;width:100%}
+.talks li{padding:14px 16px;border-left:3px solid var(--line)}
+.talks li.hot{border-color:var(--copper);background:#e6eeec}
+.talks b{display:block;font-weight:500}
+.when{color:var(--copper);font-size:.94rem;font-weight:500}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;padding-bottom:64px}
+.about h3{font:600 1.45rem Spectral,Georgia,serif;margin:0 0 14px}
+.about li{padding:12px 0;border-top:1px solid var(--line)}
+.about li b{font-weight:500;display:block}
+.end{padding-bottom:64px}
+footer{background:var(--deep);color:var(--mist);padding:26px 0}
+footer a{color:var(--foam)}
+@media(max-width:820px){
+ .hero{display:block;min-height:0;padding:16px 0 40px}
+ .hero canvas{position:static;display:block;width:min(100%,380px);height:auto;aspect-ratio:1;margin:20px auto 28px}
+ .tiles{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1}.tile{min-height:180px;padding:16px}
+ .study,.talks,.about{grid-template-columns:1fr;gap:24px}.study:nth-child(odd) .fig{order:0}
+ .map{position:static;max-width:420px}
+ .pubs li{grid-template-columns:1fr}
+ nav{gap:0 16px}header{position:static}
+}
+@media(prefers-reduced-motion:reduce){.js .page.on{animation:none}.tile svg{transition:none}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home">Kiran Dhirawat</a>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#about">About</a></nav>
+</div></header>
+
+<main>
+<div class="page" id="home"><div class="wrap">
+  <div class="hero">
+    <canvas id="disk" role="img" aria-label="Fluid spiralling outward over a rotating disk"></canvas>
+    <div class="txt">
+      <!-- Upload a photo named photo.jpg next to this file and it appears here by itself -->
+      <img class="photo" src="photo.jpg" alt="Kiran Dhirawat" onerror="this.remove()">
+      <h1 tabindex="-1">Kiran Dhirawat</h1>
+      <p class="role">PhD scholar in Mathematics<br>Sardar Vallabhbhai National Institute of Technology, Surat</p>
+      <p>I study how magnetic and electric forces, heat, and nanoparticles shape the flow of fluids over rotating disks.</p>
+      <div class="btns"><a class="cv" href="Kiran_Dhirawat_CV.pdf">Download CV</a><a href="mailto:ds21ma007@amhd.svnit.ac.in">Email me</a></div>
+    </div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#research"><svg id="t1" viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Research</b><span>Four topics with live pictures</span></a>
+    <a class="tile" href="#publications"><svg id="t2" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Publications</b><span>Articles and chapters</span></a>
+    <a class="tile" href="#talks"><svg id="t3" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Talks</b><span>Conferences across India</span></a>
+  </div>
+</div></div>
+
+<div class="page" id="research"><div class="wrap">
+  <div class="top"><h2 tabindex="-1">Research</h2><p>Each picture responds to you. Move the slider, change the particles, or drag the points.</p></div>
+  <div>
+  <article class="study"><div class="fig"><canvas id="flow" role="img" aria-label="Flow over a rotating disk under a magnetic field"></canvas>
+    <div class="ctl"><label for="mag">Magnetic field</label><input id="mag" type="range" min="0" max="3" step="0.05" value="0"><output id="magv" for="mag">M = 0.00</output></div></div>
+    <div><h3>Magnetic and electroosmotic flow</h3><p>A spinning disk throws fluid outward in spirals. A magnetic field resists that motion, while an electric field can drive it. I model how the two compete in ionic fluids over rotating, stretching and porous disks.</p><p class="note">Picture: the classical rotating-disk flow with a magnetic field along the axis. Increase the field and the outward flow weakens.</p></div></article>
+  <article class="study"><div class="fig"><canvas id="nano" role="img" aria-label="Nanoparticles moving in a fluid"></canvas>
+    <div class="ctl" id="shapes"></div></div>
+    <div><h3>Hybrid nanofluids</h3><p>Adding two kinds of nanoparticles, such as copper and alumina, to water changes how it carries heat. The shape of the particles matters too. I compare shapes and study their effect on heat transfer and entropy generation.</p><p class="note">Picture: an illustration of copper (orange) and alumina (pale) particles in water. Choose a shape.</p></div></article>
+  <article class="study"><div class="fig"><canvas id="rheo" role="img" aria-label="Shear stress against shear rate for four fluid models"></canvas>
+    <div class="ctl" id="fluids"></div></div>
+    <div><h3>Non-Newtonian fluids</h3><p>Fluids such as blood, paint and polymer solutions don't flow like water. I study power-law, Casson and Williamson fluids, together with heat transfer, chemical reactions and porous media.</p><p class="note">Picture: how stress grows as each model fluid is sheared faster. The Casson fluid doesn't move until the stress passes a threshold.</p></div></article>
+  <article class="study"><div class="fig"><canvas id="spline" tabindex="0" aria-label="Cubic B-spline curve with draggable points. Use left and right arrow keys to choose a point, up and down to move it."></canvas>
+    <div class="ctl"><span>Drag the orange points</span><button id="reset" type="button">Reset</button></div></div>
+    <div><h3>Cubic B-spline collocation</h3><p>This is the numerical method behind most of my work. An unknown solution is built from small, smooth, overlapping curves, and their weights are chosen so that the equation holds at a set of points. I also apply it to fractional and fuzzy differential equations.</p><p class="note">Picture: the coloured humps are the basis curves. The bright curve is their weighted sum.</p></div></article>
+  </div>
+</div></div>
+
+<div class="page" id="publications"><div class="wrap end">
+  <div class="top"><h2 tabindex="-1">Publications</h2><p>All with Dr. Ramakanta Meher. Select a title to open the paper.</p></div>
+  <div class="filter" id="filter"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="nano" aria-pressed="false">Hybrid nanofluids</button><button type="button" data-f="electro" aria-pressed="false">Electroosmotic flow</button><button type="button" data-f="frac" aria-pressed="false">Fractional, fuzzy and semi-analytical</button><button type="button" data-f="num" aria-pressed="false">Convection-diffusion</button></div>
+  <ol class="pubs">
+<li data-t="nano"><span class="yr">Accepted<small>Journal</small></span><div>Magneto-thermal analysis of shape-dependent hybrid nanofluid stagnation flow over a shrinking rotating disk with Cattaneo–Christov heat flux and partial slip effects<span class="meta">K. Dhirawat, R. Meher. <i>Pramana – Journal of Physics</i>, accepted.</span></div></li>
+<li data-t="electro"><span class="yr">2026<small>Journal</small></span><div><a href="https://doi.org/10.1016/j.icheatmasstransfer.2026.112170">Coupled electroosmotic and magnetohydrodynamic flow of ionic fluids over a rotating stretching disk under Cattaneo–Christov heat conduction</a><span class="meta">K. Dhirawat, R. Meher. <i>International Communications in Heat and Mass Transfer</i> 179, 112170 (2026).</span></div></li>
+<li data-t="nano"><span class="yr">2026<small>Journal</small></span><div><a href="https://doi.org/10.1080/01430750.2026.2722139">Cattaneo–Christov modelling of hybrid nanofluid stagnation-point flow over a rotating stretching disk with magneto-thermal coupling and entropy generation</a><span class="meta">K. Dhirawat, R. Meher. <i>International Journal of Ambient Energy</i> 47(1), 2722139 (2026).</span></div></li>
+<li data-t="nano"><span class="yr">2026<small>Journal</small></span><div><a href="https://doi.org/10.1007/s00396-026-05602-z">MHD radiative stagnation-point flow of hybrid nanofluid over a rotating disk: effects of nanoparticle geometry, entropy generation, and stability analysis via cubic B-spline collocation</a><span class="meta">K. Dhirawat, R. Meher. <i>Colloid and Polymer Science</i> (2026).</span></div></li>
+<li data-t="frac"><span class="yr">2025<small>Journal</small></span><div><a href="https://doi.org/10.1142/S0218488525500278">Analyzing hybrid fuzzy differential equations under generalized differentiability with distinct fuzzy initial conditions using cubic B-spline collocation method</a><span class="meta">K. Dhirawat, R. Meher. <i>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</i> 33(8), 937–961 (2025).</span></div></li>
+<li data-t="frac"><span class="yr">2023<small>Journal</small></span><div><a href="https://doi.org/10.37256/cm.4420232467">Semi-analytical approach to nonlinear partial differential equations using homotopy analysis technique (HAM)</a><span class="meta">K. Dhirawat, R. Meher. <i>Contemporary Mathematics</i>, 721–732 (2023).</span></div></li>
+<li data-t="frac"><span class="yr">Accepted<small>Proceedings</small></span><div>Cubic B-spline collocation approach for nonlinear fractional order partial differential equations<span class="meta">K. Dhirawat, R. Meher. <i>Nonlinear Applied Analysis and Optimization</i>, proceedings of ICNAAO 2024, accepted.</span></div></li>
+<li data-t="frac"><span class="yr">2026<small>Chapter</small></span><div><a href="https://doi.org/10.1515/9783112218037-004">A temporal-fractional gas dynamics model via a cubic B-spline and θ-weighted scheme for nonlinear fluid flow applications</a><span class="meta">K. Dhirawat, R. Meher. In <i>Nonlinear Partial Differential Equations</i>, De Gruyter, 75–91 (2026).</span></div></li>
+<li data-t="frac"><span class="yr">2025<small>Chapter</small></span><div>A study on the application of the homotopy perturbation method to solve general linear and non-linear fractional partial differential equations<span class="meta">K. Dhirawat, R. Meher. In <i>Advanced Analytical and Numerical Methods with their Application to Industrial Problems</i>, Central West Publishing, 71–101 (2025).</span></div></li>
+<li data-t="num"><span class="yr">2024<small>Proceedings</small></span><div><a href="https://doi.org/10.1007/978-3-031-56307-2_18">Cubic B-spline technique for numerical solution of second order convection-diffusion PDEs</a><span class="meta">K. Dhirawat, R. Meher. In <i>ICMMAAC 2023</i>, Springer, 272–284 (2024).</span></div></li>
+  </ol>
+</div></div>
+
+<div class="page" id="talks"><div class="wrap">
+  <div class="top"><h2 tabindex="-1">Talks</h2><p>Nine conference presentations in eight cities. Select a talk to see it on the map.</p></div>
+  <div class="talks"><div class="map"><svg id="map" viewBox="0 0 420 520" role="img" aria-label="Conference cities plotted by position, connected to Surat"></svg></div>
+  <ul>
+<li data-c="Mandi" tabindex="0"><span class="when">Jun 2026</span><b>A robust collocation approach based on cubic B-splines for nonlinear time-fractional PDEs</b><span class="meta">Anusandhan 3.0, IIT Mandi</span></li>
+<li data-c="Bhubaneswar" tabindex="0"><span class="when">Aug 2025</span><b>A robust collocation scheme based on cubic B-splines for nonlinear time-fractional PDEs</b><span class="meta">AMSE-2025, Siksha ’O’ Anusandhan, Bhubaneswar</span></li>
+<li data-c="Shimla" tabindex="0"><span class="when">May 2025</span><b>Study on temporal-fractional gas dynamics equation using cubic B-spline approach integrated with a θ-weighted scheme</b><span class="meta">ICRTMS-2025, Himachal Pradesh University, Shimla</span></li>
+<li data-c="Hamirpur" tabindex="0"><span class="when">Oct 2024</span><b>Cubic B-spline collocation approach for nonlinear partial differential equations</b><span class="meta">ICNAAO-2024, NIT Hamirpur</span></li>
+<li data-c="Jaipur" tabindex="0"><span class="when">Jul 2024</span><b>Cubic B-spline method for time-fractional gas dynamics equation</b><span class="meta">ICRAFMN-2024, Manipal University Jaipur</span></li>
+<li data-c="Bhopal" tabindex="0"><span class="when">Jun 2024</span><b>Numerical method for time-fractional equation in gas dynamics</b><span class="meta">ICRAMDS-2024, MANIT Bhopal</span></li>
+<li data-c="Jaipur" tabindex="0"><span class="when">Aug 2023</span><b>Cubic B-spline technique for numerical solution of second order nonlinear parabolic PDEs</b><span class="meta">ICMMAAC-23, JECRC University, Jaipur</span></li>
+<li data-c="Karaikal" tabindex="0"><span class="when">Jan 2023</span><b>Solving nonlinear partial differential equations using homotopy analysis method (HAM)</b><span class="meta">ICFCTAN-2023, NIT Puducherry, Karaikal</span></li>
+<li data-c="Guwahati" tabindex="0"><span class="when">Dec 2022</span><b>A semi-analytical approach to nonlinear partial differential equation</b><span class="meta">NCAMS-2022, Gauhati University, Guwahati</span></li>
+  </ul></div>
+</div></div>
+
+<div class="page" id="about"><div class="wrap">
+  <div class="top"><h2 tabindex="-1">About</h2><p>I am completing my PhD in the Department of Mathematics at SVNIT Surat, supervised by Dr. Ramakanta Meher.</p></div>
+  <div class="about">
+    <div><h3>Education</h3><ul>
+      <li><b>PhD in Mathematics</b><span class="meta">SVNIT Surat, submitting January 2027</span></li>
+      <li><b>MSc</b><span class="meta">Dr. B.R. Ambedkar P.G. College, Jaipur, 2018</span></li>
+      <li><b>BSc</b><span class="meta">University Maharani College, Jaipur, 2016</span></li></ul></div>
+    <div><h3>Awards</h3><ul>
+      <li><b>All India Rank 101, GATE 2021 (Mathematics)</b></li>
+      <li><b>INSPIRE Scholarship (SHE), 2013–2018</b><span class="meta">Department of Science and Technology, Government of India</span></li></ul></div>
+    <div><h3>Software</h3><ul><li>MATLAB, Mathematica, Python, C, LaTeX</li></ul></div>
+    <div><h3>Contact</h3><ul>
+      <li><a href="mailto:ds21ma007@amhd.svnit.ac.in">ds21ma007@amhd.svnit.ac.in</a></li>
+      <li><a href="https://scholar.google.com/citations?user=c0oB7RQAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://www.researchgate.net/profile/Kiran-Dhirawat">ResearchGate</a>, <a href="https://orcid.org/0000-0001-8626-1970">ORCID</a></li>
+      <li>Department of Mathematics, SVNIT, Surat 395007, Gujarat, India</li></ul></div>
+  </div>
+</div></div>
+</main>
+<footer><div class="wrap">Kiran Dhirawat, 2026. <a href="Kiran_Dhirawat_CV.pdf">Download CV</a></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var FOAM='#e9f2f0',MIST='#a9c4c5',AQUA='#6cc3c9',GLOW='#f0935a',GRID='#2a535e',FONT='14px "IBM Plex Sans",system-ui,sans-serif';
+/* Rotating-disk similarity solutions for M = 0, 0.5 ... 3 on eta = 0 ... 5 */
+var PR={"F":[[0.0,0.084,0.136,0.166,0.179,0.18,0.174,0.163,0.149,0.134,0.119,0.104,0.091,0.079,0.068,0.058,0.05,0.042,0.036,0.03,0.026,0.022,0.018,0.015,0.013,0.011],[0.0,0.059,0.091,0.105,0.108,0.104,0.096,0.086,0.076,0.066,0.057,0.048,0.041,0.034,0.029,0.024,0.02,0.017,0.014,0.011,0.009,0.008,0.006,0.005,0.004,0.004],[0.0,0.045,0.065,0.071,0.069,0.063,0.055,0.047,0.04,0.033,0.027,0.022,0.018,0.015,0.012,0.009,0.008,0.006,0.005,0.004,0.003,0.002,0.002,0.002,0.001,0.001],[0.0,0.036,0.049,0.051,0.047,0.041,0.034,0.028,0.023,0.018,0.014,0.011,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.001,0.001,0.0,0.0],[0.0,0.03,0.039,0.039,0.034,0.028,0.023,0.018,0.014,0.011,0.008,0.006,0.005,0.003,0.003,0.002,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.026,0.032,0.03,0.026,0.021,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.023,0.027,0.025,0.02,0.016,0.012,0.008,0.006,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"G":[[1.0,0.878,0.762,0.656,0.56,0.477,0.404,0.341,0.287,0.242,0.203,0.171,0.143,0.12,0.101,0.085,0.071,0.059,0.05,0.042,0.035,0.029,0.025,0.021,0.017,0.014],[1.0,0.841,0.702,0.584,0.484,0.401,0.331,0.273,0.225,0.186,0.153,0.126,0.104,0.085,0.07,0.058,0.048,0.039,0.032,0.027,0.022,0.018,0.015,0.012,0.01,0.008],[1.0,0.805,0.646,0.517,0.414,0.33,0.263,0.21,0.168,0.134,0.106,0.085,0.068,0.054,0.043,0.034,0.027,0.022,0.017,0.014,0.011,0.009,0.007,0.006,0.004,0.004],[1.0,0.775,0.599,0.462,0.357,0.275,0.212,0.163,0.126,0.097,0.074,0.057,0.044,0.034,0.026,0.02,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001],[1.0,0.748,0.559,0.417,0.311,0.232,0.173,0.129,0.096,0.072,0.053,0.04,0.03,0.022,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001,0.001,0.001],[1.0,0.725,0.525,0.38,0.275,0.199,0.144,0.104,0.075,0.054,0.039,0.028,0.021,0.015,0.011,0.008,0.006,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.0,0.0],[1.0,0.704,0.496,0.349,0.245,0.172,0.121,0.085,0.06,0.042,0.03,0.021,0.015,0.01,0.007,0.005,0.004,0.003,0.002,0.001,0.001,0.001,0.0,0.0,0.0,0.0]]};
+function prof(M){var k=Math.min(5,Math.floor(M*2)),w=M*2-k,mix=function(A){return A[k].map(function(v,i){return v*(1-w)+A[k+1][i]*w})};return{F:mix(PR.F),G:mix(PR.G)}}
+function fit(c){var d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+
+/* ---- spiral flow ---- */
+var IN=.05;
+function swarm(n){var P=[];for(var i=0;i<n;i++)P.push({l:(i*.4142136%1)*Math.log(1/IN),a:i*2.39996,w:i%4});return P}
+function spiral(x,cx,cy,R,P,F,G,dt){
+  x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle='#103440';x.fill();x.strokeStyle=GRID;x.lineWidth=1;
+  [.33,.66,1].forEach(function(q){x.beginPath();x.arc(cx,cy,R*q,0,7);x.stroke()});
+  var L=Math.log(1/IN),n=9,tail=1.7;
+  P.forEach(function(p){p.l+=F*dt;p.a+=G*dt;if(p.l>L)p.l-=L;
+    for(var k=0;k<n;k++){var s0=tail*(1-k/n),s1=tail*(1-(k+1)/n);if(p.l-F*s0<0)continue;
+      var r0=IN*R*Math.exp(p.l-F*s0),r1=IN*R*Math.exp(p.l-F*s1);
+      x.beginPath();x.moveTo(cx+r0*Math.cos(p.a-G*s0),cy+r0*Math.sin(p.a-G*s0));x.lineTo(cx+r1*Math.cos(p.a-G*s1),cy+r1*Math.sin(p.a-G*s1));
+      x.globalAlpha=(k+1)/n;x.lineWidth=1+2*r1/R;x.strokeStyle=p.w?AQUA:GLOW;x.stroke()}x.globalAlpha=1});
+}
+var A=swarm(170),B=swarm(110),M=0;
+function drawDisk(dt){var f=fit($('disk'));spiral(f.x,f.w/2,f.h/2,f.w*.49,A,.18,.5,dt)}
+function drawFlow(dt){var f=fit($('flow')),x=f.x,p=prof(M),small=f.w<440,R=Math.min(f.w*(small?.45:.27),f.h*.46);
+  spiral(x,small?f.w/2:R+14,f.h/2,R,B,Math.max.apply(0,p.F),p.G[5],dt);
+  var L=2*R+48,W=f.w-L-18,T=58,H=f.h-T-46;if(small)return;
+  x.strokeStyle=GRID;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,T+H);x.lineTo(L+W,T+H);x.stroke();
+  [[p.G,AQUA],[p.F,GLOW]].forEach(function(q){x.beginPath();q[0].forEach(function(v,j){x[j?'lineTo':'moveTo'](L+W*j/25,T+H*(1-v))});x.strokeStyle=q[1];x.lineWidth=3;x.stroke()});
+  x.font=FONT;x.fillStyle=AQUA;x.fillText('Swirl speed',L,22);x.fillStyle=GLOW;x.fillText('Outward speed',L,42);x.fillStyle=MIST;x.textAlign='center';x.fillText('Height above disk',L+W/2,T+H+26);x.textAlign='left'}
+$('mag').oninput=function(){M=+this.value;$('magv').textContent='M = '+M.toFixed(2);if(still)drawFlow(0)};
+
+/* ---- nanoparticles ---- */
+var shape='Sphere',N=[];for(var i=0;i<46;i++)N.push({x:(i*.618034)%1,y:(i*.4142136)%1,a:i*1.7,s:.75+.5*((i*.7320508)%1),c:i%2,v:.02+.03*((i*.236068)%1)});
+function part(x,s,k,c){var g=x.createLinearGradient(0,-s,0,s);g.addColorStop(0,c?'#fbfdfc':'#ffb988');g.addColorStop(1,c?'#93b3b5':'#b85a26');x.fillStyle=g;x.beginPath();
+  if(k==='Sphere')x.arc(0,0,s,0,7);
+  else if(k==='Brick'){x.rect(-s*1.15,-s*.75,s*2.3,s*1.5)}
+  else if(k==='Cylinder'){x.ellipse(-s*1.4,0,s*.28,s*.55,0,Math.PI/2,Math.PI*1.5);x.ellipse(s*1.4,0,s*.28,s*.55,0,-Math.PI/2,Math.PI/2)}
+  else if(k==='Platelet'){for(var j=0;j<6;j++)x.lineTo(s*1.3*Math.cos(j*Math.PI/3),s*.8*Math.sin(j*Math.PI/3))}
+  else{x.moveTo(-s*2,0);x.quadraticCurveTo(0,-s*.75,s*2,0);x.quadraticCurveTo(0,s*.75,-s*2,0)}
+  x.closePath();x.fill();
+  if(k==='Cylinder'){x.beginPath();x.ellipse(s*1.4,0,s*.28,s*.55,0,0,7);x.fillStyle=c?'#c9dcdc':'#e08a52';x.fill()}}
+var clock=0;
+function drawNano(dt){clock+=dt;var f=fit($('nano')),x=f.x,g=x.createLinearGradient(0,0,0,f.h);g.addColorStop(0,'#10404d');g.addColorStop(1,'#5b3222');x.fillStyle=g;x.fillRect(0,0,f.w,f.h);
+  x.strokeStyle='rgba(169,196,197,.2)';x.lineWidth=1.5;for(var r=0;r<7;r++){x.beginPath();for(var q=0;q<=f.w;q+=10)x.lineTo(q,f.h*(r+.5)/7+9*Math.sin(q/70+r+clock*.5));x.stroke()}
+  N.forEach(function(p){p.x+=p.v*dt;if(p.x>1.08)p.x-=1.16;p.a+=.25*dt*(p.c?1:-1);x.save();x.translate(p.x*f.w,p.y*(f.h-40)+20+9*Math.sin(p.x*f.w/70+clock*.5));x.rotate(p.a);part(x,11*p.s,shape,p.c);x.restore()})}
+function group(id,names,on,cb){names.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',n===on);b.onclick=function(){[].forEach.call($(id).children,function(o){o.setAttribute('aria-pressed',o===b)});cb(n)};$(id).appendChild(b)})}
+group('shapes',['Sphere','Brick','Cylinder','Platelet','Blade'],shape,function(n){shape=n;if(still)drawNano(0)});
+
+/* ---- fluid models ---- */
+var fluid='Casson',FL={'Newtonian':function(g){return .55*g},'Power-law':function(g){return .8*Math.pow(g,.5)},'Casson':function(g){return Math.pow(Math.sqrt(.35)+Math.sqrt(.22*g),2)},'Williamson':function(g){return .9*g/(1+.45*g)}};
+function drawRheo(){var f=fit($('rheo')),x=f.x,L=46,T=44,W=f.w-L-24,H=f.h-T-46;x.strokeStyle=GRID;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,T+H);x.lineTo(L+W,T+H);x.stroke();
+  Object.keys(FL).sort(function(a){return a===fluid?1:-1}).forEach(function(k){var on=k===fluid;x.beginPath();for(var i=0;i<=80;i++){var g=3*i/80;x[i?'lineTo':'moveTo'](L+W*i/80,T+H*(1-FL[k](g)/2))}x.strokeStyle=on?GLOW:'#47737d';x.lineWidth=on?4:2;x.stroke()});
+  x.font=FONT;x.fillStyle=MIST;x.textAlign='center';x.fillText('Shear rate',L+W/2,T+H+28);x.save();x.translate(26,T+H/2);x.rotate(-Math.PI/2);x.fillText('Shear stress',0,0);x.restore();x.textAlign='left';x.fillStyle=GLOW;x.font='600 16px "IBM Plex Sans",system-ui,sans-serif';x.fillText(fluid+' fluid',L+14,28);
+  if(fluid==='Casson'){x.font=FONT;x.fillStyle=FOAM;x.beginPath();x.arc(L,T+H*(1-.175),6,0,7);x.fill();x.strokeStyle='#0c2730';x.lineWidth=6;x.strokeText('Yield stress',L+14,T+H*(1-.175)+22);x.fillText('Yield stress',L+14,T+H*(1-.175)+22)}}
+group('fluids',Object.keys(FL),fluid,function(n){fluid=n;drawRheo()});
+
+/* ---- B-spline ---- */
+var C0=[.3,.75,.35,.8,.55,.2,.6],C=C0.slice(),pick=-1,sel=0,COL=['#6cc3c9','#f0935a','#9fd6a8','#e5c56b','#c7a4dd','#7fb0ea','#f29c9c'];
+function b3(t){t=Math.abs(t);return t<1?2/3-t*t+t*t*t/2:t<2?Math.pow(2-t,3)/6:0}
+function sg(f){return{X:function(u){return 30+(f.w-60)*(u+.6)/7.2},Y:function(v){return f.h-34-(f.h-80)*v}}}
+function drawSpline(){var f=fit($('spline')),x=f.x,s=sg(f),i,u;x.strokeStyle=GRID;x.beginPath();x.moveTo(20,s.Y(0));x.lineTo(f.w-20,s.Y(0));x.stroke();
+  C.forEach(function(c,i){x.beginPath();x.moveTo(s.X(Math.max(-.6,i-2)),s.Y(0));for(u=Math.max(-.6,i-2);u<=Math.min(6.6,i+2);u+=.05)x.lineTo(s.X(u),s.Y(c*b3(u-i)));x.lineTo(s.X(Math.min(6.6,i+2)),s.Y(0));x.fillStyle=COL[i];x.globalAlpha=.22;x.fill();x.globalAlpha=.8;x.strokeStyle=COL[i];x.lineWidth=1.5;x.stroke();x.globalAlpha=1});
+  x.beginPath();for(u=0;u<=6.001;u+=.04){var v=0;for(i=0;i<7;i++)v+=C[i]*b3(u-i);x.lineTo(s.X(u),s.Y(v))}x.strokeStyle=FOAM;x.lineWidth=4;x.stroke();
+  C.forEach(function(c,i){x.beginPath();x.arc(s.X(i),s.Y(c),i===pick||(document.activeElement===$('spline')&&i===sel)?11:8,0,7);x.fillStyle=GLOW;x.fill()})}
+var sc=$('spline');
+function at(e){var r=sc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,s:sg({w:r.width,h:r.height}),h:r.height}}
+sc.onpointerdown=function(e){var p=at(e),b=40;C.forEach(function(c,i){var d=Math.hypot(p.s.X(i)-p.x,p.s.Y(c)-p.y);if(d<b){b=d;pick=sel=i}});if(pick>=0)sc.setPointerCapture(e.pointerId);drawSpline()};
+sc.onpointermove=function(e){if(pick<0)return;var p=at(e);C[pick]=Math.max(0,Math.min(1,(p.h-34-p.y)/(p.h-80)));drawSpline()};
+sc.onpointerup=sc.onpointercancel=function(){pick=-1;drawSpline()};
+sc.onkeydown=function(e){var k=e.key;if(k==='ArrowLeft')sel=Math.max(0,sel-1);else if(k==='ArrowRight')sel=Math.min(6,sel+1);else if(k==='ArrowUp')C[sel]=Math.min(1,C[sel]+.05);else if(k==='ArrowDown')C[sel]=Math.max(0,C[sel]-.05);else return;e.preventDefault();drawSpline()};
+sc.onfocus=sc.onblur=function(){drawSpline()};
+$('reset').onclick=function(){C=C0.slice();drawSpline()};
+
+/* ---- home pictures ---- */
+(function(){var s='',i,j,u;for(i=0;i<16;i++){var d='';for(j=0;j<=120;j++){var r=8*Math.exp(j*.03125),a=i*.3927+j*.0775;d+=(j?'L':'M')+(330+r*Math.cos(a)).toFixed(1)+' '+(95+r*Math.sin(a)).toFixed(1)}s+='<path d="'+d+'" fill="none" stroke="'+(i%4?AQUA:GLOW)+'" stroke-width="2.5" opacity=".6"/>'}$('t1').innerHTML=s;
+ s='';for(i=0;i<7;i++){var p='';for(u=-2;u<=2.01;u+=.1)p+=(p?'L':'M')+(i*50+u*50).toFixed(1)+' '+(150-(i%2?120:165)*b3(u)).toFixed(1);s+='<path d="'+p+'Z" fill="'+(i%3?AQUA:GLOW)+'" fill-opacity=".22" stroke="'+(i%3?AQUA:GLOW)+'" stroke-width="2" stroke-opacity=".7"/>'}$('t2').innerHTML=s})();
+
+/* ---- map ---- */
+var CI={Surat:[21.17,72.83,'end',-12,5],Mandi:[31.71,76.93,'start',12,-3],Hamirpur:[31.68,76.52,'end',-12,-3],Shimla:[31.10,77.17,'start',12,14],Jaipur:[26.91,75.79,'end',-12,5],Bhopal:[23.26,77.41,'start',12,-6],Bhubaneswar:[20.30,85.82,'middle',0,26],Karaikal:[10.93,79.84,'start',14,5],Guwahati:[26.14,91.74,'middle',0,-14]};
+function xy(c){return[78+(c[1]-72.83)*15.6,(33.3-c[0])*21.4+10]}
+function route(k){var a=xy(CI.Surat),b=xy(CI[k]);return'M'+a+'Q'+[(a[0]+b[0])/2-(b[1]-a[1])*.14,(a[1]+b[1])/2-Math.abs(b[0]-a[0])*.16]+' '+b}
+(function(){var s='',t='';Object.keys(CI).forEach(function(k){var c=CI[k],p=xy(c),h=k==='Surat';if(!h){s+='<path data-c="'+k+'" d="'+route(k)+'" fill="none" stroke="'+AQUA+'" stroke-width="1.6" opacity=".6"/>';t+='<path d="'+route(k)+'" fill="none" stroke="'+AQUA+'" stroke-width="2" opacity=".7"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="'+GLOW+'"/>'}
+ s+='<g data-c="'+k+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(h?7:4.5)+'" fill="'+(h?FOAM:GLOW)+'"/><text x="'+(p[0]+c[3])+'" y="'+(p[1]+c[4])+'" text-anchor="'+c[2]+'" fill="'+FOAM+'" font-size="15" font-weight="'+(h?600:400)+'" font-family="IBM Plex Sans,system-ui,sans-serif">'+k+'</text></g>'});
+ $('map').innerHTML=s;$('t3').innerHTML='<g transform="translate(-20 -100) scale(.85)">'+t+'</g>'})();
+function hot(c){[].forEach.call(document.querySelectorAll('.talks li'),function(l){l.classList.toggle('hot',l.dataset.c===c)});[].forEach.call($('map').querySelectorAll('path'),function(p){var o=p.dataset.c===c;p.setAttribute('stroke',o?GLOW:AQUA);p.setAttribute('stroke-width',o?4:1.6);p.setAttribute('opacity',o?1:.45)})}
+[].forEach.call(document.querySelectorAll('.talks li,#map g'),function(l){['mouseenter','focus','click'].forEach(function(e){l.addEventListener(e,function(){hot(l.dataset.c)})})});
+
+/* ---- publication filter ---- */
+$('filter').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(o){o.setAttribute('aria-pressed',o===b)});[].forEach.call(document.querySelectorAll('.pubs li'),function(l){l.hidden=!!b.dataset.f&&l.dataset.t!==b.dataset.f})};
+
+/* ---- pages ---- */
+var now='',pages=['home','research','publications','talks','about'];
+function paint(){if(now==='home')drawDisk(0);if(now==='research'){drawFlow(0);drawNano(0);drawRheo();drawSpline()}}
+function go(first){var h=location.hash.slice(1);if(pages.indexOf(h)<0)h='home';now=h;pages.forEach(function(p){$(p).classList.toggle('on',p===h)});
+  [].forEach.call(document.querySelectorAll('nav a'),function(a){a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.title=(h==='home'?'':h[0].toUpperCase()+h.slice(1)+' | ')+'Kiran Dhirawat';scrollTo(0,0);if(first!==true)$(h).querySelector('[tabindex="-1"]').focus({preventScroll:true});paint()}
+addEventListener('hashchange',go);addEventListener('resize',paint);go(true);scrollTo(0,0);
+if(document.fonts)document.fonts.ready.then(paint);
+var last=0;if(!still)requestAnimationFrame(function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;if(now==='home')drawDisk(dt);else if(now==='research'){drawFlow(dt);drawNano(dt)}requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>
