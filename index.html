@@ -31,9 +31,33 @@ nav a[aria-current]{color:#fff;border-color:var(--glow)}
 /* home */
 #home{background:var(--deep);color:var(--foam);overflow:hidden}
 .hero{position:relative;min-height:min(620px,calc(100vh - 60px));display:flex;align-items:center;padding:56px 0}
-.hero canvas{position:absolute;width:760px;height:760px;right:-190px;top:50%;margin-top:-380px}
-.hero .txt{position:relative;max-width:560px}
-.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--glow);margin-bottom:20px;display:block}
+.hero .txt{position:relative;flex:0 1 480px;order:0}
+.stage{order:1;flex:1 1 0;min-width:0;margin-right:-48px}
+.stage canvas{display:block;width:100%;height:520px;cursor:grab;touch-action:pan-y}
+.stage .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;font-size:.94rem;color:var(--mist)}
+.stage .say{text-align:center;margin:10px auto 0;font-size:.94rem;color:var(--mist);min-height:3.2em}
+.fields,.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.stage button{background:none;border-color:#3f6872;color:var(--foam)}
+.stage button[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#2a1206}
+.flat{display:none}
+.lab{border-top:1px solid var(--line);padding:44px 0}
+.lab h3{font:600 1.6rem/1.2 Spectral,Georgia,serif;margin:0 0 12px}
+#lab3d canvas{height:560px;cursor:grab;touch-action:pan-y}
+#lab3d .ctl label{display:flex;align-items:center;gap:10px;flex:1 1 240px}
+#lab3d .ctl label[hidden]{display:none}
+#lab3d .ctl+.ctl{padding-top:0}
+#lab3d .lb{min-width:110px}
+#lab3d .throw{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+#lab3d .throw label>span:first-child{width:130px;line-height:1.25}
+#lab3d .throw input{min-width:0;width:100%}
+#lab3d .throw small{display:block;color:var(--mist)}
+#lab3d .throw label>span:last-child{width:34px;text-align:right}
+#lab3d .count{margin:0;padding:12px 16px 0;max-width:none;font-size:.94rem;font-variant-numeric:tabular-nums}
+#lab3d .say{margin:0;padding:12px 16px;max-width:none;font-size:.94rem;color:var(--mist);min-height:3em}
+.under{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;margin-top:28px;align-items:start}
+.under .small canvas{height:280px}
+.mg{color:var(--copper)}
+details ul{margin-top:10px}details li{padding:6px 0;font-size:.94rem;color:var(--soft)}summary{cursor:pointer;color:var(--copper)}
 .hero h1{font-size:clamp(3rem,7.5vw,5.4rem);color:#fff}
 .role{font-size:1.15rem;color:var(--mist);margin:16px 0 20px}
 .btns{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
@@ -53,12 +77,12 @@ nav a[aria-current]{color:#fff;border-color:var(--glow)}
 .top h2{font-size:clamp(2.2rem,5vw,3.3rem);margin-bottom:14px}
 .top p{color:var(--soft);font-size:1.08rem;margin:0}
 .study{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
-.study:nth-child(odd) .fig{order:2}
+.study:nth-child(even) .fig{order:2}
 .study h3{font:600 1.6rem/1.2 Spectral,Georgia,serif;margin:0 0 12px}
 .study>*{min-width:0}
 .fig{background:var(--deep);border-radius:8px;overflow:hidden;color:var(--foam)}
 .fig canvas{display:block;width:100%;height:340px;touch-action:none}
-#flow,#nano,#rheo{touch-action:auto}
+#nano,#rheo,#prof{touch-action:auto}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:var(--deep2);font-size:.94rem}
 .ctl input{flex:1;min-width:120px;accent-color:var(--glow)}
 .note{font-size:.9rem;color:var(--soft);margin:0}
@@ -85,17 +109,19 @@ ol,ul{list-style:none;margin:0;padding:0}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;padding-bottom:64px}
 .about h3{font:600 1.45rem Spectral,Georgia,serif;margin:0 0 14px}
 .about li{padding:12px 0;border-top:1px solid var(--line)}
+.about .wide{grid-column:1/-1}
+.subj{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 .about li b{font-weight:500;display:block}
 .end{padding-bottom:64px}
 footer{background:var(--deep);color:var(--mist);padding:26px 0}
 footer a{color:var(--foam)}
 @media(max-width:820px){
  .hero{display:block;min-height:0;padding:16px 0 40px}
- .hero canvas{position:static;display:block;width:min(100%,380px);height:auto;aspect-ratio:1;margin:20px auto 28px}
+ .stage{margin:0 0 28px}.stage canvas{height:330px}#lab3d canvas{height:380px}#lab3d .throw{grid-template-columns:1fr}.under{grid-template-columns:1fr;gap:24px}
  .tiles{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1}.tile{min-height:180px;padding:16px}
- .study,.talks,.about{grid-template-columns:1fr;gap:24px}.study:nth-child(odd) .fig{order:0}
+ .study,.talks,.about{grid-template-columns:1fr;gap:24px}.study:nth-child(even) .fig{order:0}
  .map{position:static;max-width:420px}
- .pubs li{grid-template-columns:1fr}
+ .pubs li{grid-template-columns:1fr}.subj{grid-template-columns:1fr}
  nav{gap:0 16px}header{position:static}
 }
 @media(prefers-reduced-motion:reduce){.js .page.on{animation:none}.tile svg{transition:none}}
@@ -111,10 +137,9 @@ footer a{color:var(--foam)}
 <main>
 <div class="page" id="home"><div class="wrap">
   <div class="hero">
-    <canvas id="disk" role="img" aria-label="Fluid spiralling outward over a rotating disk"></canvas>
+    <div class="stage" id="hero3d"><canvas tabindex="0" role="img" aria-label="3D view of nanoparticles falling onto a rotating disk and being thrown outward. Use the arrow keys or drag to turn the view."></canvas>
+      <div class="bar"><span>Magnetic field</span><span class="fields"></span></div><p class="say" aria-live="polite"></p></div>
     <div class="txt">
-      <!-- Upload a photo named photo.jpg next to this file and it appears here by itself -->
-      <img class="photo" src="photo.jpg" alt="Kiran Dhirawat" onerror="this.remove()">
       <h1 tabindex="-1">Kiran Dhirawat</h1>
       <p class="role">PhD scholar in Mathematics<br>Sardar Vallabhbhai National Institute of Technology, Surat</p>
       <p>I study how magnetic and electric forces, heat, and nanoparticles shape the flow of fluids over rotating disks.</p>
@@ -129,11 +154,38 @@ footer a{color:var(--foam)}
 </div></div>
 
 <div class="page" id="research"><div class="wrap">
-  <div class="top"><h2 tabindex="-1">Research</h2><p>Each picture responds to you. Move the slider, change the particles, or drag the points.</p></div>
+  <div class="top"><h2 tabindex="-1">Research</h2><p>Each picture responds to you. Turn on the magnetic field, change the particles, or drag the points.</p></div>
   <div>
-  <article class="study"><div class="fig"><canvas id="flow" role="img" aria-label="Flow over a rotating disk under a magnetic field"></canvas>
-    <div class="ctl"><label for="mag">Magnetic field</label><input id="mag" type="range" min="0" max="3" step="0.05" value="0"><output id="magv" for="mag">M = 0.00</output></div></div>
-    <div><h3>Magnetic and electroosmotic flow</h3><p>A spinning disk throws fluid outward in spirals. A magnetic field resists that motion, while an electric field can drive it. I model how the two compete in ionic fluids over rotating, stretching and porous disks.</p><p class="note">Picture: the classical rotating-disk flow with a magnetic field along the axis. Increase the field and the outward flow weakens.</p></div></article>
+  <article class="lab">
+    <h3>Magnetic and electroosmotic flow over rotating disks</h3>
+    <p>I model how magnetic and electric forces compete in ionic fluids and nanofluids over rotating, stretching and porous disks.</p>
+    <p>In this picture, a nozzle throws particles onto a spinning disk. The disk and fluid drag them round, and their own inertia carries them outward. Seen from the disk, this is the centrifugal force. Drag the picture to look from any side.</p>
+    <div class="fig" id="lab3d"><canvas tabindex="0" role="img" aria-label="Interactive 3D view of nanoparticles on a rotating disk in a magnetic field. Use the arrow keys or drag to turn the view."></canvas>
+      <div class="ctl"><span class="lb">Magnetic field</span><span class="fields"></span>
+        <label class="strbox" hidden>Strength <input class="str" type="range" min="0.1" max="1" step="0.05" value="0.7"></label>
+        <label class="turnbox" hidden>Direction in the plane <input class="turn" type="range" min="0" max="180" step="5" value="0"><span class="turnv">0°</span></label></div>
+      <div class="ctl"><span class="lb">Particle shape</span><span class="kinds"></span></div>
+      <div class="ctl throw">
+        <label><span>Incoming flux <small>particles per turn</small></span><input class="flux" type="range" min="0" max="150" step="5" value="90"><span class="fluxv"></span></label>
+        <label><span>Throw angle <small>from vertical</small></span><input class="ang" type="range" min="0" max="80" step="5" value="45"><span class="angv"></span></label>
+        <label><span>Throw speed <small>scaled units</small></span><input class="spd" type="range" min="1" max="15" step="1" value="9"><span class="spdv"></span></label>
+        <label><span>Stream width <small>scaled units</small></span><input class="wid" type="range" min="0.2" max="5" step="0.2" value="1.6"><span class="widv"></span></label></div>
+      <p class="count"></p>
+      <p class="say" aria-live="polite"></p></div>
+    <div class="under"><div>
+      <p><b>Throw angle and speed:</b> the fluid quickly slows a thrown particle, so its path bends and it lands almost straight down. The nozzle moves so that the stream stays aimed at the centre.</p>
+      <p><b class="mg">Orange</b> particles are magnetic (magnetite). <b>White</b> particles are not (alumina), so they respond only to the fluid.</p>
+      <p><b>Along the axis,</b> the field pushes back on the moving, conducting fluid. The outward flow weakens and particles leave slowly.</p>
+      <p><b>In the disk plane,</b> the field hardly changes the thin flow in this simplified model, but it turns the magnetic particles to point along it. Their drag then depends on direction, which changes how they fall and drift.</p>
+      <details><summary>Physics used in this simulation</summary><ul>
+        <li>Fluid: the von Kármán rotating-disk solution with a magnetic field, solved numerically. Damping is M = σB²/(ρΩ), using the axial part of the field.</li>
+        <li>Motion: gravity, inertia and Stokes drag for a spheroid of the same proportions, with the Schiller–Naumann correction for fast particles. The disk pushes back and rubs on particles that land.</li>
+        <li>Rotation: Jeffery's equation for a particle in shear, plus the magnetic torque.</li>
+        <li>Flux: after a short time, as many particles leave over the rim as come in. A strong axial field slows this, so more stay on the disk.</li>
+        <li>A uniform field turns a magnetic particle but does not pull it, so no pulling force is added.</li>
+        <li>Particles are drawn far larger and heavier than real nanoparticles so that the motion is visible. Brownian motion and forces between particles are left out. Particles fade after the rim, where this flow solution ends.</li></ul></details></div>
+      <div class="fig small"><canvas id="prof" role="img" aria-label="Swirl and outward fluid speed against height above the disk"></canvas></div></div>
+  </article>
   <article class="study"><div class="fig"><canvas id="nano" role="img" aria-label="Nanoparticles moving in a fluid"></canvas>
     <div class="ctl" id="shapes"></div></div>
     <div><h3>Hybrid nanofluids</h3><p>Adding two kinds of nanoparticles, such as copper and alumina, to water changes how it carries heat. The shape of the particles matters too. I compare shapes and study their effect on heat transfer and entropy generation.</p><p class="note">Picture: an illustration of copper (orange) and alumina (pale) particles in water. Choose a shape.</p></div></article>
@@ -189,10 +241,24 @@ footer a{color:var(--foam)}
     <div><h3>Awards</h3><ul>
       <li><b>All India Rank 101, GATE 2021 (Mathematics)</b></li>
       <li><b>INSPIRE Scholarship (SHE), 2013–2018</b><span class="meta">Department of Science and Technology, Government of India</span></li></ul></div>
+    <div class="wide"><h3>MSc coursework</h3><ul class="subj">
+      <li>Advanced Abstract Algebra</li>
+      <li>Real Analysis and Topology</li>
+      <li>Differential Equations and Special Functions</li>
+      <li>Differential Geometry and Tensor Analysis</li>
+      <li>Mechanics</li>
+      <li>Analysis and Advanced Calculus</li>
+      <li>Viscous Fluid Dynamics</li>
+      <li>Integral Transforms and Integral Equations</li>
+      <li>Relativity and Cosmology</li>
+      <li>Advanced Numerical Analysis</li>
+      </ul></div>
+    <div><h3>Workshops</h3><ul>
+      <li><b>Advanced Numerical Techniques for Differential Equations (ANTDE-22)</b><span class="meta">Five-day international online workshop, Department of Mathematics, Malaviya National Institute of Technology, Jaipur, 6–10 June 2022</span></li></ul></div>
     <div><h3>Software</h3><ul><li>MATLAB, Mathematica, Python, C, LaTeX</li></ul></div>
     <div><h3>Contact</h3><ul>
       <li><a href="mailto:kdhirawat26101995@gmail.com">kdhirawat26101995@gmail.com</a></li>
-     <li><a href="mailto:ds21ma007@amhd.svnit.ac.in">ds21ma007@amhd.svnit.ac.in</a></li>
+      <li><a href="mailto:ds21ma007@amhd.svnit.ac.in">ds21ma007@amhd.svnit.ac.in</a></li>
       <li><a href="https://scholar.google.com/citations?user=c0oB7RQAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://www.researchgate.net/profile/Kiran-Dhirawat">ResearchGate</a>, <a href="https://orcid.org/0000-0001-8626-1970">ORCID</a></li>
       <li>Department of Mathematics, SVNIT, Surat 395007, Gujarat, India</li></ul></div>
   </div>
@@ -204,33 +270,146 @@ footer a{color:var(--foam)}
 (function(){
 var $=function(i){return document.getElementById(i)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FOAM='#e9f2f0',MIST='#a9c4c5',AQUA='#6cc3c9',GLOW='#f0935a',GRID='#2a535e',FONT='14px "IBM Plex Sans",system-ui,sans-serif';
-/* Rotating-disk similarity solutions for M = 0, 0.5 ... 3 on eta = 0 ... 5 */
-var PR={"F":[[0.0,0.084,0.136,0.166,0.179,0.18,0.174,0.163,0.149,0.134,0.119,0.104,0.091,0.079,0.068,0.058,0.05,0.042,0.036,0.03,0.026,0.022,0.018,0.015,0.013,0.011],[0.0,0.059,0.091,0.105,0.108,0.104,0.096,0.086,0.076,0.066,0.057,0.048,0.041,0.034,0.029,0.024,0.02,0.017,0.014,0.011,0.009,0.008,0.006,0.005,0.004,0.004],[0.0,0.045,0.065,0.071,0.069,0.063,0.055,0.047,0.04,0.033,0.027,0.022,0.018,0.015,0.012,0.009,0.008,0.006,0.005,0.004,0.003,0.002,0.002,0.002,0.001,0.001],[0.0,0.036,0.049,0.051,0.047,0.041,0.034,0.028,0.023,0.018,0.014,0.011,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.001,0.001,0.0,0.0],[0.0,0.03,0.039,0.039,0.034,0.028,0.023,0.018,0.014,0.011,0.008,0.006,0.005,0.003,0.003,0.002,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.026,0.032,0.03,0.026,0.021,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.001,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.023,0.027,0.025,0.02,0.016,0.012,0.008,0.006,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"G":[[1.0,0.878,0.762,0.656,0.56,0.477,0.404,0.341,0.287,0.242,0.203,0.171,0.143,0.12,0.101,0.085,0.071,0.059,0.05,0.042,0.035,0.029,0.025,0.021,0.017,0.014],[1.0,0.841,0.702,0.584,0.484,0.401,0.331,0.273,0.225,0.186,0.153,0.126,0.104,0.085,0.07,0.058,0.048,0.039,0.032,0.027,0.022,0.018,0.015,0.012,0.01,0.008],[1.0,0.805,0.646,0.517,0.414,0.33,0.263,0.21,0.168,0.134,0.106,0.085,0.068,0.054,0.043,0.034,0.027,0.022,0.017,0.014,0.011,0.009,0.007,0.006,0.004,0.004],[1.0,0.775,0.599,0.462,0.357,0.275,0.212,0.163,0.126,0.097,0.074,0.057,0.044,0.034,0.026,0.02,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001],[1.0,0.748,0.559,0.417,0.311,0.232,0.173,0.129,0.096,0.072,0.053,0.04,0.03,0.022,0.016,0.012,0.009,0.007,0.005,0.004,0.003,0.002,0.002,0.001,0.001,0.001],[1.0,0.725,0.525,0.38,0.275,0.199,0.144,0.104,0.075,0.054,0.039,0.028,0.021,0.015,0.011,0.008,0.006,0.004,0.003,0.002,0.002,0.001,0.001,0.001,0.0,0.0],[1.0,0.704,0.496,0.349,0.245,0.172,0.121,0.085,0.06,0.042,0.03,0.021,0.015,0.01,0.007,0.005,0.004,0.003,0.002,0.001,0.001,0.001,0.0,0.0,0.0,0.0]]};
-function prof(M){var k=Math.min(5,Math.floor(M*2)),w=M*2-k,mix=function(A){return A[k].map(function(v,i){return v*(1-w)+A[k+1][i]*w})};return{F:mix(PR.F),G:mix(PR.G)}}
 function fit(c){var d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
 
-/* ---- spiral flow ---- */
-var IN=.05;
-function swarm(n){var P=[];for(var i=0;i<n;i++)P.push({l:(i*.4142136%1)*Math.log(1/IN),a:i*2.39996,w:i%4});return P}
-function spiral(x,cx,cy,R,P,F,G,dt){
-  x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle='#103440';x.fill();x.strokeStyle=GRID;x.lineWidth=1;
-  [.33,.66,1].forEach(function(q){x.beginPath();x.arc(cx,cy,R*q,0,7);x.stroke()});
-  var L=Math.log(1/IN),n=9,tail=1.7;
-  P.forEach(function(p){p.l+=F*dt;p.a+=G*dt;if(p.l>L)p.l-=L;
-    for(var k=0;k<n;k++){var s0=tail*(1-k/n),s1=tail*(1-(k+1)/n);if(p.l-F*s0<0)continue;
-      var r0=IN*R*Math.exp(p.l-F*s0),r1=IN*R*Math.exp(p.l-F*s1);
-      x.beginPath();x.moveTo(cx+r0*Math.cos(p.a-G*s0),cy+r0*Math.sin(p.a-G*s0));x.lineTo(cx+r1*Math.cos(p.a-G*s1),cy+r1*Math.sin(p.a-G*s1));
-      x.globalAlpha=(k+1)/n;x.lineWidth=1+2*r1/R;x.strokeStyle=p.w?AQUA:GLOW;x.stroke()}x.globalAlpha=1});
-}
-var A=swarm(170),B=swarm(110),M=0;
-function drawDisk(dt){var f=fit($('disk'));spiral(f.x,f.w/2,f.h/2,f.w*.49,A,.18,.5,dt)}
-function drawFlow(dt){var f=fit($('flow')),x=f.x,p=prof(M),small=f.w<440,R=Math.min(f.w*(small?.45:.27),f.h*.46);
-  spiral(x,small?f.w/2:R+14,f.h/2,R,B,Math.max.apply(0,p.F),p.G[5],dt);
-  var L=2*R+48,W=f.w-L-18,T=58,H=f.h-T-46;if(small)return;
-  x.strokeStyle=GRID;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,T+H);x.lineTo(L+W,T+H);x.stroke();
-  [[p.G,AQUA],[p.F,GLOW]].forEach(function(q){x.beginPath();q[0].forEach(function(v,j){x[j?'lineTo':'moveTo'](L+W*j/25,T+H*(1-v))});x.strokeStyle=q[1];x.lineWidth=3;x.stroke()});
-  x.font=FONT;x.fillStyle=AQUA;x.fillText('Swirl speed',L,22);x.fillStyle=GLOW;x.fillText('Outward speed',L,42);x.fillStyle=MIST;x.textAlign='center';x.fillText('Height above disk',L+W/2,T+H+26);x.textAlign='left'}
-$('mag').oninput=function(){M=+this.value;$('magv').textContent='M = '+M.toFixed(2);if(still)drawFlow(0)};
+/* ---- Particle physics. Lab (inertial) frame, so no centrifugal force is added by hand.
+   Units: time 1/Omega, length sqrt(nu/Omega). z is up, disk top at z = 0, disk radius RD.
+   Flow: von Karman rotating-disk solution with a magnetic field (F, G, H tables).
+   Thin layer, low magnetic Reynolds number: only the axial field component damps the flow, M_eff = M cos^2(tilt).
+   Particle: dv/dt = K(p).(u - v)/St - g + contact; K is the exact Stokes drag of a spheroid.
+   Rotation: Jeffery's equation + magnetic torque ~ B^2 (p.b)(p x b). A uniform field gives a torque but no net force. */
+var RD=8,ST=.4,GR=1.1,MU=.25,REQ=.24,KM=14;
+var SHAPES={Sphere:1,Brick:1.6,Cylinder:4,Platelet:1/6,Blade:6};
+function drag(l){var e,L,C,q,a;if(Math.abs(l-1)<1e-6)return[1,1];
+  if(l>1){e=Math.sqrt(1-1/(l*l));L=Math.log((1+e)/(1-e));a=Math.pow(l,2/3);return[a*8/3*e*e*e/(-2*e+(1+e*e)*L),a*16/3*e*e*e/(2*e+(3*e*e-1)*L)]}
+  e=Math.sqrt(1-l*l);q=l;C=Math.atan2(e,q);a=Math.pow(l,-1/3);return[a*4/3*e*e*e/((2*e*e-1)*C+e*q),a*8/3*e*e*e/((2*e*e+1)*C-e*q)]}
+var ALL=Object.keys(SHAPES),PROP={};ALL.forEach(function(k){var l=SHAPES[k];PROP[k]={K:drag(l),L:(l*l-1)/(l*l+1),c:REQ*Math.pow(l,2/3),a:REQ*Math.pow(l,-1/3)}});
+var Z0=7,CAP=700,TURN=2*Math.PI;
+function Sim(PR,seed){
+  /* source: flux = particles per disk turn, ang = throw angle from vertical, U = throw speed, wid = stream radius */
+  var S={P:[],shape:'Blade',B:0,tilt:0,az:0,T:null,flux:100,ang:0,U:1.4,wid:5.7,debt:0,t:0,inn:0,out:[]},s=seed||1;
+  function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+  /* aim: distance a thrown sphere travels sideways in still fluid before it lands, so the stream centre points at the disk centre */
+  S.aim=function(){var v=S.U*Math.sin(S.ang),w=-S.U*Math.cos(S.ang),x=0,z=Z0,d=.005;for(var i=0;i<9000&&z>0;i++){var k=(1+.15*Math.pow(2*REQ*Math.hypot(v,w),.687))/ST;v-=k*v*d;w-=(k*w+GR)*d;x+=v*d;z+=w*d}S.src=[-x,0,Z0]};
+  function born(){var r=S.wid*Math.sqrt(rnd()),a=TURN*rnd(),c=Math.cos(S.ang),n=Math.sin(S.ang),e=r*Math.cos(a),
+      c1=2*rnd()-1,h=Math.PI*rnd(),k=Math.sqrt(1-c1*c1),b=TURN*rnd(),kind=S.shape==='Mixed'?ALL[Math.floor(rnd()*ALL.length)]:S.shape;
+    return{kind:kind,g:PROP[kind],mag:rnd()<.5,x:[S.src[0]+e*c,r*Math.sin(a),S.src[2]+e*n],v:[S.U*n,0,-S.U*c],q:[k*Math.cos(b)*Math.sin(h),k*Math.sin(b)*Math.sin(h),c1*Math.sin(h),Math.cos(h)],age:0,out:0,hit:false,gone:false,tr:[],tt:0}}
+  S.set=function(){var M=3*S.B*S.B*Math.pow(Math.cos(S.tilt),2);S.M=M;var k=Math.min(11,Math.floor(M*4)),w=M*4-k,f=function(A){return A[k].map(function(v,i){return v*(1-w)+A[k+1][i]*w})};
+    S.T={F:f(PR.F),G:f(PR.G),H:f(PR.H)};S.b=[Math.sin(S.tilt)*Math.cos(S.az),Math.sin(S.tilt)*Math.sin(S.az),Math.cos(S.tilt)];
+    S.aim();S.pump=S.T.H[40]/PR.H[0][40]};
+  S.flow=function(x){var z=Math.max(0,Math.min(7.999,x[2]))*5,i=Math.floor(z),w=z-i,T=S.T,g=function(A){return A[i]*(1-w)+A[i+1]*w},d=function(A){return x[2]>=8?0:(A[i+1]-A[i])*5};
+    return{F:g(T.F),G:g(T.G),H:g(T.H),f:d(T.F),g:d(T.G)}};
+  S.axis=function(q){var x=q[0],y=q[1],z=q[2],w=q[3];return[2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x)]};
+  S.step=function(p,dt){
+    var x=p.x,v=p.v,g=p.g,o=S.flow(x),r=Math.hypot(x[0],x[1]),u=[o.F*x[0]-o.G*x[1],o.F*x[1]+o.G*x[0],o.H],a=S.axis(p.q),i;
+    if(r>RD){var q=Math.exp(-(r-RD)*1.2);u=[u[0]*q,u[1]*q,u[2]*q]}
+    /* rotation */
+    var gx=o.f*x[0]-o.g*x[1],gy=o.f*x[1]+o.g*x[0],W=[-gy/2,gx/2,o.G],
+      E=[o.F*a[0]+gx/2*a[2],o.F*a[1]+gy/2*a[2],gx/2*a[0]+gy/2*a[1]-2*o.F*a[2]];
+    if(r>RD){W=[0,0,0];E=[0,0,0]}
+    var add=function(k,m){W[0]+=k*(a[1]*m[2]-a[2]*m[1]);W[1]+=k*(a[2]*m[0]-a[0]*m[2]);W[2]+=k*(a[0]*m[1]-a[1]*m[0])};
+    add(g.L,E);
+    if(p.mag&&S.B>0){var d=a[0]*S.b[0]+a[1]*S.b[1]+a[2]*S.b[2];add(KM*S.B*S.B*g.L*d,S.b)}
+    var h=Math.sqrt(g.c*g.c*a[2]*a[2]+g.a*g.a*(1-a[2]*a[2])),on=r<RD&&x[2]<=h+1e-3;
+    /* drag (Stokes with the Schiller-Naumann correction for fast particles), gravity */
+    var re=1+.15*Math.pow(2*REQ*Math.hypot(u[0]-v[0],u[1]-v[1],u[2]-v[2]),.687),A=g.K[0]/ST*re,D=g.K[1]/ST*re,R=[u[0]-v[0],u[1]-v[1],u[2]-v[2]-0],rp=R[0]*a[0]+R[1]*a[1]+R[2]*a[2],gp=-GR*a[2],
+      ea=(1-Math.exp(-A*dt)),ed=(1-Math.exp(-D*dt)),dv=[0,0,0];
+    for(i=0;i<3;i++){var gi=i===2?-GR:0;dv[i]=(rp+gp/A)*ea*a[i]+((R[i]-rp*a[i])+(gi-gp*a[i])/D)*ed}
+    for(i=0;i<3;i++)v[i]+=dv[i];
+    if(on&&v[2]<0){var N=-v[2]/dt;v[2]=0;
+      var sx=v[0]+x[1],sy=v[1]-x[0],m=Math.hypot(sx,sy),f=m>0?Math.min(1,MU*N*dt/m):0;v[0]-=f*sx;v[1]-=f*sy;
+      add(-6*Math.min(N,3*GR)*(g.c*g.c-g.a*g.a)/(h*REQ)*a[2],[0,0,1]);p.hit=true}
+    for(i=0;i<3;i++)x[i]+=v[i]*dt;
+    if(on&&x[2]<h)x[2]=h;
+    var wm=Math.hypot(W[0],W[1],W[2]),t=wm*dt/2,k=wm>1e-9?Math.sin(t)/wm:dt/2,A0=W[0]*k,A1=W[1]*k,A2=W[2]*k,A3=Math.cos(t),b=p.q;
+    p.q=[A3*b[0]+A0*b[3]+A1*b[2]-A2*b[1],A3*b[1]-A0*b[2]+A1*b[3]+A2*b[0],A3*b[2]+A0*b[1]-A1*b[0]+A2*b[3],A3*b[3]-A0*b[0]-A1*b[1]-A2*b[2]];
+    var n=Math.hypot(p.q[0],p.q[1],p.q[2],p.q[3]);for(i=0;i<4;i++)p.q[i]/=n;
+    p.age+=dt;p.tt-=dt;if(p.tt<=0){p.tr.unshift(x.slice());if(p.tr.length>16)p.tr.pop();p.tt=.07}
+    if(!p.gone&&(r>RD||x[2]<0)){p.gone=true;S.out.push(S.t)}if(p.gone||p.age>150)p.out+=dt};
+  S.run=function(t){var k=Math.max(1,Math.ceil(t/.012)),dt=t/k;
+    for(var j=0;j<k;j++){S.t+=dt;S.debt+=S.flux/TURN*dt;while(S.debt>=1){S.debt--;if(S.P.length<CAP){S.P.push(born());S.inn++}}
+      for(var i=S.P.length-1;i>=0;i--){S.step(S.P[i],dt);if(S.P[i].out>.7)S.P.splice(i,1)}}
+    while(S.out.length&&S.out[0]<S.t-2*TURN)S.out.shift()};
+  S.born=born;S.set();return S}
+/* ---- 3D view (three.js) ---- */
+var PR3={"F":[[0.0,0.0836,0.1364,0.166,0.1789,0.1802,0.1737,0.1625,0.1487,0.1338,0.1189,0.1044,0.091,0.0788,0.0678,0.0581,0.0496,0.0422,0.0358,0.0304,0.0257,0.0217,0.0183,0.0154,0.013,0.0109,0.0092,0.0077,0.0065,0.0054,0.0045,0.0038,0.0032,0.0027,0.0023,0.0019,0.0016,0.0013,0.0011,0.0009,0.0008],[0.0,0.0701,0.1111,0.1318,0.1387,0.1367,0.1292,0.1187,0.1068,0.0946,0.0829,0.0719,0.0619,0.053,0.0451,0.0383,0.0324,0.0273,0.023,0.0193,0.0162,0.0136,0.0114,0.0095,0.0079,0.0066,0.0055,0.0046,0.0039,0.0032,0.0027,0.0022,0.0019,0.0016,0.0013,0.0011,0.0009,0.0008,0.0006,0.0005,0.0004],[0.0,0.0594,0.0914,0.1054,0.108,0.1038,0.0959,0.0861,0.0759,0.0659,0.0566,0.0482,0.0408,0.0343,0.0288,0.024,0.02,0.0167,0.0138,0.0115,0.0095,0.0078,0.0065,0.0053,0.0044,0.0036,0.003,0.0025,0.002,0.0017,0.0014,0.0011,0.0009,0.0008,0.0006,0.0005,0.0004,0.0004,0.0003,0.0002,0.0002],[0.0,0.0511,0.0764,0.0856,0.0854,0.08,0.072,0.0632,0.0544,0.0462,0.0389,0.0324,0.0269,0.0222,0.0183,0.015,0.0123,0.01,0.0082,0.0067,0.0054,0.0044,0.0036,0.0029,0.0024,0.0019,0.0016,0.0013,0.001,0.0008,0.0007,0.0005,0.0004,0.0004,0.0003,0.0002,0.0002,0.0002,0.0001,0.0001,0.0001],[0.0,0.0448,0.065,0.0708,0.0687,0.0627,0.0551,0.0472,0.0397,0.033,0.0272,0.0222,0.018,0.0146,0.0118,0.0095,0.0076,0.0061,0.0049,0.0039,0.0031,0.0025,0.002,0.0016,0.0013,0.001,0.0008,0.0006,0.0005,0.0004,0.0003,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0001,0.0,0.0],[0.0,0.0398,0.0562,0.0596,0.0564,0.0502,0.043,0.036,0.0296,0.0241,0.0194,0.0155,0.0124,0.0098,0.0078,0.0061,0.0048,0.0038,0.003,0.0023,0.0018,0.0014,0.0011,0.0009,0.0007,0.0005,0.0004,0.0003,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0359,0.0493,0.0509,0.047,0.0409,0.0342,0.028,0.0226,0.018,0.0142,0.0111,0.0087,0.0068,0.0053,0.0041,0.0032,0.0024,0.0019,0.0015,0.0011,0.0009,0.0007,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0326,0.0437,0.0441,0.0398,0.0338,0.0277,0.0222,0.0175,0.0137,0.0106,0.0082,0.0063,0.0048,0.0036,0.0028,0.0021,0.0016,0.0012,0.0009,0.0007,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.03,0.0392,0.0386,0.0341,0.0283,0.0228,0.0179,0.0138,0.0106,0.0081,0.0061,0.0046,0.0034,0.0026,0.0019,0.0014,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0277,0.0354,0.0342,0.0295,0.024,0.0189,0.0146,0.0111,0.0083,0.0062,0.0046,0.0034,0.0025,0.0019,0.0014,0.001,0.0007,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0258,0.0322,0.0304,0.0258,0.0206,0.0159,0.0121,0.009,0.0067,0.0049,0.0036,0.0026,0.0019,0.0014,0.001,0.0007,0.0005,0.0004,0.0003,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0241,0.0295,0.0273,0.0227,0.0178,0.0135,0.0101,0.0074,0.0054,0.0039,0.0028,0.002,0.0014,0.001,0.0007,0.0005,0.0004,0.0003,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0226,0.0272,0.0247,0.0201,0.0155,0.0116,0.0085,0.0061,0.0044,0.0031,0.0022,0.0016,0.0011,0.0008,0.0005,0.0004,0.0003,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"G":[[1.0,0.878,0.7621,0.6557,0.5605,0.4766,0.4038,0.3411,0.2875,0.2419,0.2033,0.1708,0.1433,0.1202,0.1008,0.0845,0.0708,0.0594,0.0498,0.0417,0.0349,0.0293,0.0245,0.0206,0.0172,0.0144,0.0121,0.0101,0.0085,0.0071,0.006,0.005,0.0042,0.0035,0.0029,0.0025,0.0021,0.0017,0.0014,0.0012,0.001],[1.0,0.8593,0.7323,0.6202,0.5228,0.4393,0.3683,0.3082,0.2576,0.215,0.1794,0.1497,0.1248,0.104,0.0867,0.0722,0.0602,0.0501,0.0418,0.0348,0.029,0.0242,0.0201,0.0168,0.014,0.0116,0.0097,0.0081,0.0067,0.0056,0.0047,0.0039,0.0032,0.0027,0.0022,0.0019,0.0016,0.0013,0.0011,0.0009,0.0008],[1.0,0.8406,0.7022,0.584,0.4842,0.4006,0.3309,0.273,0.2251,0.1855,0.1529,0.1259,0.1037,0.0854,0.0703,0.0579,0.0476,0.0392,0.0323,0.0266,0.0219,0.018,0.0148,0.0122,0.01,0.0083,0.0068,0.0056,0.0046,0.0038,0.0031,0.0026,0.0021,0.0017,0.0014,0.0012,0.001,0.0008,0.0007,0.0005,0.0004],[1.0,0.8225,0.6733,0.5494,0.4473,0.3636,0.2953,0.2397,0.1945,0.1577,0.1279,0.1037,0.0841,0.0682,0.0553,0.0448,0.0363,0.0294,0.0239,0.0193,0.0157,0.0127,0.0103,0.0083,0.0068,0.0055,0.0044,0.0036,0.0029,0.0024,0.0019,0.0016,0.0013,0.001,0.0008,0.0007,0.0005,0.0004,0.0004,0.0003,0.0002],[1.0,0.8055,0.6464,0.5175,0.4136,0.3302,0.2635,0.2102,0.1676,0.1336,0.1065,0.0849,0.0677,0.0539,0.043,0.0343,0.0273,0.0218,0.0173,0.0138,0.011,0.0088,0.007,0.0056,0.0044,0.0035,0.0028,0.0022,0.0018,0.0014,0.0011,0.0009,0.0007,0.0006,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001],[1.0,0.7897,0.6217,0.4885,0.3834,0.3007,0.2357,0.1847,0.1447,0.1134,0.0888,0.0696,0.0545,0.0427,0.0335,0.0262,0.0205,0.0161,0.0126,0.0099,0.0077,0.0061,0.0047,0.0037,0.0029,0.0023,0.0018,0.0014,0.0011,0.0009,0.0007,0.0005,0.0004,0.0003,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001],[1.0,0.7749,0.599,0.4624,0.3565,0.2748,0.2117,0.1631,0.1256,0.0967,0.0745,0.0574,0.0442,0.034,0.0262,0.0202,0.0155,0.012,0.0092,0.0071,0.0055,0.0042,0.0032,0.0025,0.0019,0.0015,0.0011,0.0009,0.0007,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0],[1.0,0.7613,0.5783,0.4387,0.3326,0.2521,0.191,0.1447,0.1096,0.083,0.0629,0.0476,0.0361,0.0273,0.0207,0.0157,0.0119,0.009,0.0068,0.0052,0.0039,0.003,0.0022,0.0017,0.0013,0.001,0.0007,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0],[1.0,0.7485,0.5592,0.4173,0.3113,0.2321,0.173,0.129,0.0961,0.0717,0.0534,0.0398,0.0297,0.0221,0.0165,0.0123,0.0092,0.0068,0.0051,0.0038,0.0028,0.0021,0.0016,0.0012,0.0009,0.0007,0.0005,0.0004,0.0003,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.7365,0.5415,0.3978,0.2921,0.2144,0.1574,0.1155,0.0848,0.0622,0.0457,0.0335,0.0246,0.0181,0.0132,0.0097,0.0071,0.0052,0.0038,0.0028,0.0021,0.0015,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.7252,0.5251,0.38,0.2749,0.1988,0.1437,0.1039,0.0751,0.0543,0.0393,0.0284,0.0205,0.0148,0.0107,0.0078,0.0056,0.0041,0.0029,0.0021,0.0015,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.7145,0.5099,0.3636,0.2592,0.1848,0.1317,0.0939,0.0669,0.0477,0.034,0.0242,0.0173,0.0123,0.0088,0.0062,0.0045,0.0032,0.0023,0.0016,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.7044,0.4956,0.3485,0.245,0.1722,0.1211,0.0851,0.0598,0.042,0.0295,0.0208,0.0146,0.0103,0.0072,0.0051,0.0036,0.0025,0.0018,0.0012,0.0009,0.0006,0.0004,0.0003,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"H":[[0.0,-0.0179,-0.0628,-0.1239,-0.1934,-0.2655,-0.3365,-0.4038,-0.4661,-0.5227,-0.5732,-0.6178,-0.6569,-0.6908,-0.7201,-0.7452,-0.7668,-0.7851,-0.8007,-0.8139,-0.8251,-0.8345,-0.8425,-0.8492,-0.8548,-0.8596,-0.8636,-0.867,-0.8698,-0.8722,-0.8741,-0.8758,-0.8772,-0.8784,-0.8794,-0.8802,-0.8809,-0.8815,-0.882,-0.8824,-0.8827],[0.0,-0.0151,-0.0522,-0.1013,-0.1558,-0.2111,-0.2645,-0.3141,-0.3592,-0.3995,-0.435,-0.4659,-0.4926,-0.5156,-0.5351,-0.5518,-0.5659,-0.5778,-0.5878,-0.5963,-0.6033,-0.6093,-0.6143,-0.6184,-0.6219,-0.6248,-0.6272,-0.6293,-0.631,-0.6324,-0.6336,-0.6345,-0.6354,-0.636,-0.6366,-0.6371,-0.6375,-0.6378,-0.6381,-0.6383,-0.6385],[0.0,-0.013,-0.0439,-0.0837,-0.1267,-0.1692,-0.2092,-0.2457,-0.2781,-0.3064,-0.3309,-0.3518,-0.3696,-0.3846,-0.3972,-0.4077,-0.4165,-0.4239,-0.4299,-0.435,-0.4392,-0.4426,-0.4455,-0.4478,-0.4498,-0.4514,-0.4527,-0.4538,-0.4547,-0.4554,-0.456,-0.4565,-0.4569,-0.4573,-0.4576,-0.4578,-0.458,-0.4581,-0.4583,-0.4584,-0.4585],[0.0,-0.0113,-0.0375,-0.0703,-0.1047,-0.1379,-0.1683,-0.1954,-0.2189,-0.239,-0.2559,-0.2702,-0.282,-0.2918,-0.2999,-0.3065,-0.3119,-0.3164,-0.32,-0.3229,-0.3253,-0.3273,-0.3289,-0.3302,-0.3312,-0.3321,-0.3328,-0.3333,-0.3338,-0.3342,-0.3345,-0.3347,-0.3349,-0.3351,-0.3352,-0.3353,-0.3354,-0.3355,-0.3355,-0.3356,-0.3356],[0.0,-0.01,-0.0326,-0.0601,-0.0882,-0.1145,-0.1381,-0.1586,-0.176,-0.1905,-0.2025,-0.2123,-0.2203,-0.2268,-0.2321,-0.2363,-0.2397,-0.2424,-0.2446,-0.2464,-0.2478,-0.2489,-0.2498,-0.2505,-0.2511,-0.2515,-0.2519,-0.2522,-0.2524,-0.2526,-0.2527,-0.2529,-0.2529,-0.253,-0.2531,-0.2531,-0.2532,-0.2532,-0.2532,-0.2532,-0.2533],[0.0,-0.009,-0.0288,-0.0522,-0.0756,-0.0969,-0.1156,-0.1314,-0.1445,-0.1552,-0.1639,-0.1708,-0.1764,-0.1808,-0.1843,-0.1871,-0.1893,-0.191,-0.1923,-0.1934,-0.1942,-0.1949,-0.1954,-0.1958,-0.1961,-0.1964,-0.1965,-0.1967,-0.1968,-0.1969,-0.197,-0.197,-0.1971,-0.1971,-0.1972,-0.1972,-0.1972,-0.1972,-0.1972,-0.1972,-0.1972],[0.0,-0.0082,-0.0257,-0.046,-0.0657,-0.0834,-0.0984,-0.1108,-0.1209,-0.129,-0.1354,-0.1404,-0.1444,-0.1475,-0.1498,-0.1517,-0.1531,-0.1543,-0.1551,-0.1558,-0.1563,-0.1567,-0.157,-0.1572,-0.1574,-0.1575,-0.1576,-0.1577,-0.1578,-0.1578,-0.1579,-0.1579,-0.1579,-0.1579,-0.158,-0.158,-0.158,-0.158,-0.158,-0.158,-0.158],[0.0,-0.0075,-0.0233,-0.0411,-0.0579,-0.0727,-0.085,-0.0949,-0.1029,-0.1091,-0.1139,-0.1176,-0.1205,-0.1227,-0.1244,-0.1256,-0.1266,-0.1273,-0.1279,-0.1283,-0.1287,-0.1289,-0.1291,-0.1292,-0.1293,-0.1294,-0.1295,-0.1295,-0.1296,-0.1296,-0.1296,-0.1296,-0.1296,-0.1296,-0.1296,-0.1296,-0.1297,-0.1297,-0.1297,-0.1297,-0.1297],[0.0,-0.007,-0.0212,-0.037,-0.0516,-0.0641,-0.0743,-0.0824,-0.0887,-0.0936,-0.0973,-0.1001,-0.1022,-0.1038,-0.105,-0.1059,-0.1066,-0.1071,-0.1075,-0.1078,-0.108,-0.1081,-0.1082,-0.1083,-0.1084,-0.1084,-0.1085,-0.1085,-0.1085,-0.1085,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086,-0.1086],[0.0,-0.0065,-0.0195,-0.0336,-0.0464,-0.0571,-0.0657,-0.0724,-0.0775,-0.0813,-0.0842,-0.0864,-0.088,-0.0892,-0.0901,-0.0907,-0.0912,-0.0915,-0.0918,-0.092,-0.0921,-0.0922,-0.0923,-0.0923,-0.0924,-0.0924,-0.0924,-0.0924,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925,-0.0925],[0.0,-0.0061,-0.0181,-0.0308,-0.0421,-0.0513,-0.0586,-0.0642,-0.0684,-0.0715,-0.0738,-0.0754,-0.0767,-0.0776,-0.0782,-0.0787,-0.079,-0.0793,-0.0794,-0.0796,-0.0797,-0.0797,-0.0798,-0.0798,-0.0798,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799,-0.0799],[0.0,-0.0057,-0.0168,-0.0284,-0.0384,-0.0465,-0.0527,-0.0574,-0.0609,-0.0634,-0.0652,-0.0665,-0.0675,-0.0682,-0.0687,-0.069,-0.0693,-0.0694,-0.0696,-0.0697,-0.0697,-0.0698,-0.0698,-0.0698,-0.0698,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699,-0.0699],[0.0,-0.0054,-0.0158,-0.0262,-0.0352,-0.0423,-0.0477,-0.0517,-0.0546,-0.0567,-0.0582,-0.0592,-0.06,-0.0605,-0.0609,-0.0611,-0.0613,-0.0615,-0.0615,-0.0616,-0.0617,-0.0617,-0.0617,-0.0617,-0.0617,-0.0617,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618,-0.0618]]};
+function Lab(box,full){
+  var L={ok:false},cv=box.querySelector('canvas'),S=L.S=Sim(PR3,full?7:3),n=CAP,rate=1.25,spin=0,mode='Off';
+  S.shape=full?'Mixed':'Cylinder';if(full){S.ang=Math.PI/4;S.U=9;S.wid=1.6;S.flux=90}S.set();S.run(full?22:9);
+  var T=window.THREE,R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return null}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200),az=-1.1,el=full?.42:.5;cam.up.set(0,0,1);
+  sc.add(new T.HemisphereLight(0xdff3f3,0x16323b,.75));var sun=new T.DirectionalLight(0xffffff,1.05);sun.position.set(-9,-7,18);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);var k=sun.shadow.camera;k.left=k.bottom=-11;k.right=k.top=11;k.near=1;k.far=45;sun.shadow.bias=-.002;sc.add(sun);
+  /* solid disk */
+  var tx=document.createElement('canvas');tx.width=tx.height=1024;var g=tx.getContext('2d');g.fillStyle='#7fa3a8';g.fillRect(0,0,1024,1024);
+  for(var i=0;i<12;i++){g.beginPath();g.moveTo(512,512);g.arc(512,512,512,i*Math.PI/6,(i+1)*Math.PI/6);g.fillStyle=i===0?'#3f6d77':i%2?'#769ba1':'#88abb0';g.fill()}
+  g.strokeStyle='rgba(12,39,48,.35)';g.lineWidth=3;[128,256,384,500].forEach(function(r){g.beginPath();g.arc(512,512,r,0,7);g.stroke()});
+  var tex=new T.CanvasTexture(tx);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;
+  var side=new T.MeshStandardMaterial({color:new T.Color(0x5f858d).convertSRGBToLinear(),metalness:.35,roughness:.5}),top=new T.MeshStandardMaterial({map:tex,metalness:.15,roughness:.55}),disk=new T.Group();
+  var cy=function(r,h,z,m,s){var o=new T.Mesh(new T.CylinderGeometry(r,r,h,s||96),m);o.rotation.x=Math.PI/2;o.position.z=z;disk.add(o);return o};
+  cy(RD,.9,-.45,[side,top,side]).receiveShadow=true;cy(.9,3.4,-2.6,side,32);sc.add(disk);
+  /* particles: true proportions used in the drag law, long axis = local y */
+  function geo(s){var c=PROP[s].c,a=PROP[s].a,G;
+    if(s==='Sphere')G=new T.SphereGeometry(c,20,14);
+    else if(s==='Brick')G=new T.BoxGeometry(a*1.7,c*1.7,a*1.7);
+    else if(s==='Cylinder')G=new T.CylinderGeometry(a*.9,a*.9,c*1.9,16);
+    else if(s==='Platelet')G=new T.CylinderGeometry(a,a,c*2,6);
+    else{G=new T.SphereGeometry(1,4,8);G.scale(a*1.5,c,a*.7)}
+    return G}
+  var mats=[new T.MeshStandardMaterial({color:new T.Color(0xf47a30).convertSRGBToLinear(),metalness:.1,roughness:.45}),new T.MeshStandardMaterial({color:0xf2f7f6,metalness:.05,roughness:.45})],inst=[];
+  ALL.forEach(function(k){var G=geo(k);mats.forEach(function(m){var o=new T.InstancedMesh(G,m,CAP);o.castShadow=true;o.frustumCulled=false;o.count=0;sc.add(o);inst.push(o)})});
+  /* nozzle */
+  var nz=new T.Group(),nm=new T.MeshStandardMaterial({color:new T.Color(0xc9dcdc).convertSRGBToLinear(),metalness:.4,roughness:.4,side:T.DoubleSide}),tube=null;nz.visible=full;sc.add(nz);
+  function nozzle(){if(tube){nz.remove(tube);tube.geometry.dispose()}var w=S.wid+.45;tube=new T.Mesh(new T.CylinderGeometry(w,w,1.1,40,1,true),nm);tube.position.y=-.9;nz.add(tube);nz.position.set(S.src[0],0,S.src[2]);nz.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(Math.sin(S.ang),0,-Math.cos(S.ang)))}
+  /* trails */
+  var TR=12,pos=new Float32Array(n*TR*6),col=new Float32Array(n*TR*6),tg=new T.BufferGeometry();tg.setAttribute('position',new T.BufferAttribute(pos,3));tg.setAttribute('color',new T.BufferAttribute(col,3));
+  var tl=new T.LineSegments(tg,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false}));tl.frustumCulled=false;sc.add(tl);
+  /* streamlines of the fluid just above the disk */
+  var st=new T.Group();sc.add(st);
+  function lines(){while(st.children.length){st.children[0].geometry.dispose();st.remove(st.children[0])}
+    var o=S.flow([0,0,1]);for(var i=0;i<14;i++){var P=[],r=.5,a=i*Math.PI/7,h=.02;for(var j=0;j<900&&r<RD;j++){P.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),1));var u=Math.max(o.F,1e-4),q=Math.hypot(u,o.G);r+=r*u/q*h;a+=o.G/q*h}
+      st.add(new T.Line(new T.BufferGeometry().setFromPoints(P),new T.LineBasicMaterial({color:0x8fe0e4,transparent:true,opacity:.32})))}}
+  /* field arrows */
+  var fg=new T.Group(),fm=new T.MeshBasicMaterial({color:0xd6b4f5,transparent:true,opacity:.75});
+  for(var x=-1;x<=1;x++)for(var y=-1;y<=1;y++){var s=new T.Mesh(new T.CylinderGeometry(.045,.045,15,8),fm),c=new T.Mesh(new T.ConeGeometry(.24,.75,14),fm);s.position.set(x*5,0,y*5);c.position.set(x*5,7.6,y*5);fg.add(s,c)}
+  fg.position.z=2;sc.add(fg);
+  function field(){fg.visible=S.B>0;fg.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(S.b[0],S.b[1],S.b[2]));fm.opacity=.3+.5*S.B}
+  var M4=new T.Matrix4(),V=new T.Vector3(),Q=new T.Quaternion(),Z=new T.Vector3(),C=[[.94,.5,.26],[.5,.66,.68]];
+  L.draw=function(dt){
+    if(dt){S.run(dt*rate);spin+=dt*rate}
+    var w=cv.clientWidth,h=cv.clientHeight;if(!w)return;var z=R.getSize(new T.Vector2());if(z.x!==w||z.y!==h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    var D=(full?33:33)*Math.max(1,1.25/cam.aspect);cam.position.set(D*Math.cos(el)*Math.cos(az),D*Math.cos(el)*Math.sin(az),D*Math.sin(el)+1.6);cam.lookAt(full?-.6:0,0,full?2.4:1.6);
+    disk.rotation.z=spin;var ix=inst.map(function(){return 0}),q=0;
+    S.P.forEach(function(p){var c=p.mag?0:1,m=ALL.indexOf(p.kind)*2+c,f=Math.min(1,p.age*3)*Math.max(0,1-p.out/.7);V.set(p.x[0],p.x[1],p.x[2]);Q.set(p.q[0],p.q[1],p.q[2],p.q[3]);Z.set(f,f,f);inst[m].setMatrixAt(ix[m]++,M4.compose(V,Q,Z));
+      for(var j=0;j<TR;j++,q+=6){var A=j?p.tr[j-1]:p.x,B=p.tr[j]||A;if(!A)A=B=p.x;pos.set([A[0],A[1],A[2],B[0],B[1],B[2]],q);var e0=f*.75*(1-j/TR),e1=f*.75*(1-(j+1)/TR),K=C[c];col.set([K[0]*e0,K[1]*e0,K[2]*e0,K[0]*e1,K[1]*e1,K[2]*e1],q)}});
+    inst.forEach(function(m,i){m.count=ix[i];m.instanceMatrix.needsUpdate=true});tg.setDrawRange(0,S.P.length*TR*2);tg.attributes.position.needsUpdate=tg.attributes.color.needsUpdate=true;R.render(sc,cam);if(cnt&&(tick=(tick+1)%20)===1)cnt.textContent='In: '+S.flux+' per turn. Out over the rim: '+Math.round(S.out.length/Math.min(2,S.t/TURN))+' per turn. In view: '+S.P.length+'.'};
+  /* controls */
+  var find=function(s){return box.querySelector(s)},say=find('.say'),cnt=find('.count'),tick=0;
+  function apply(){S.B=mode==='Off'?0:+(find('.str')||{value:.7}).value;S.tilt={Off:0,'Along the axis':0,Tilted:Math.PI/4,'In the disk plane':Math.PI/2}[mode];S.az=+(find('.turn')||{value:0}).value*Math.PI/180;
+    var ch=S.shape;
+    if(full){var g=function(c,u){var e=find('.'+c),v=+e.value;find('.'+c+'v').textContent=v+u;return v};S.flux=g('flux','');S.ang=g('ang','°')*Math.PI/180;S.U=g('spd','');S.wid=g('wid','')}
+    S.set();lines();field();if(full)nozzle();if(still&&L.ok)S.run(10);
+    if(find('.turnbox')){find('.turnbox').hidden=!(S.tilt>0&&S.B>0);find('.strbox').hidden=mode==='Off';find('.turnv').textContent=Math.round(S.az*180/Math.PI)+'°'}
+    if(say)say.textContent=(full?'Fluid pumped outward: '+Math.round(S.pump*100)+'% of the no-field value. ':'')+(mode==='Off'?'No field: particles tumble in the shear and are carried outward.':
+      (S.tilt===0?'The field slows the fluid, so particles leave more slowly.':S.tilt<1?'Only the axial part of the field slows the fluid.':'In this simplified model, the flow is almost unchanged.')+(ch==='Sphere'?' Spheres feel no turning force.':' Orange particles line up with the field.'));
+    if(full)drawProfile(S);if(still)L.draw(0)}
+  function grp(sel,names,on,cb){names.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',t===on);b.onclick=function(){[].forEach.call(b.parentNode.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',o===b)});cb(t)};find(sel).appendChild(b)})}
+  grp('.fields',full?['Off','Along the axis','Tilted','In the disk plane']:['Off','Along the axis','In the disk plane'],'Off',function(t){mode=t;apply()});
+  if(full){grp('.kinds',['Mixed'].concat(ALL),S.shape,function(t){S.shape=t;apply()});['str','turn','flux','ang','spd','wid'].forEach(function(c){find('.'+c).oninput=apply})}
+  /* drag to orbit */
+  var px=null;cv.onpointerdown=function(e){px=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=function(){px=null};
+  function orb(a,b){az-=a;el=Math.max(.06,Math.min(1.5,el+b));if(still)L.draw(0)}
+  cv.onpointermove=function(e){if(!px)return;orb((e.clientX-px[0])*.008,(e.clientY-px[1])*.006);px=[e.clientX,e.clientY]};
+  cv.onkeydown=function(e){var d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(d){e.preventDefault();orb(d[0],d[1])}};
+  apply();L.ok=true;return L}
+var labs={},ready=0;
+function lab(id,full){if(!ready||labs[id]===null)return null;if(!labs[id]){labs[id]=Lab($(id),full);if(!labs[id])flat($(id))}return labs[id]}
+function flat(b){b.classList.add('flat')}
+function drawProfile(S){var f=fit($('prof')),x=f.x,A=44,T=62,W=f.w-A-24,H=f.h-T-44;x.strokeStyle=GRID;x.lineWidth=1;x.beginPath();x.moveTo(A,T);x.lineTo(A,T+H);x.lineTo(A+W,T+H);x.stroke();
+  [[S.T.G,AQUA],[S.T.F,GLOW]].forEach(function(q){x.beginPath();for(var j=0;j<=25;j++)x[j?'lineTo':'moveTo'](A+W*j/25,T+H*(1-q[0][j]));x.strokeStyle=q[1];x.lineWidth=3;x.stroke()});
+  x.font=FONT;x.fillStyle=AQUA;x.fillText('Swirl speed',A,24);x.fillStyle=GLOW;x.fillText('Outward speed',A,46);x.fillStyle=MIST;x.textAlign='center';x.fillText('Height above disk',A+W/2,T+H+28);x.textAlign='left'}
+(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';s.onload=function(){ready=1;paint()};s.onerror=function(){flat($('hero3d'));flat($('lab3d'))};document.head.appendChild(s)})();
 
 /* ---- nanoparticles ---- */
 var shape='Sphere',N=[];for(var i=0;i<46;i++)N.push({x:(i*.618034)%1,y:(i*.4142136)%1,a:i*1.7,s:.75+.5*((i*.7320508)%1),c:i%2,v:.02+.03*((i*.236068)%1)});
@@ -293,13 +472,13 @@ $('filter').onclick=function(e){var b=e.target.closest('button');if(!b)return;[]
 
 /* ---- pages ---- */
 var now='',pages=['home','research','publications','talks','about'];
-function paint(){if(now==='home')drawDisk(0);if(now==='research'){drawFlow(0);drawNano(0);drawRheo();drawSpline()}}
+function paint(){var l;if(now==='home'&&(l=lab('hero3d',false)))l.draw(0);if(now==='research'){if(l=lab('lab3d',true)){l.draw(0);drawProfile(l.S)}drawNano(0);drawRheo();drawSpline()}}
 function go(first){var h=location.hash.slice(1);if(pages.indexOf(h)<0)h='home';now=h;pages.forEach(function(p){$(p).classList.toggle('on',p===h)});
   [].forEach.call(document.querySelectorAll('nav a'),function(a){a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.title=(h==='home'?'':h[0].toUpperCase()+h.slice(1)+' | ')+'Kiran Dhirawat';scrollTo(0,0);if(first!==true)$(h).querySelector('[tabindex="-1"]').focus({preventScroll:true});paint()}
 addEventListener('hashchange',go);addEventListener('resize',paint);go(true);scrollTo(0,0);
 if(document.fonts)document.fonts.ready.then(paint);
-var last=0;if(!still)requestAnimationFrame(function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;if(now==='home')drawDisk(dt);else if(now==='research'){drawFlow(dt);drawNano(dt)}requestAnimationFrame(loop)});
+var last=0;if(!still)requestAnimationFrame(function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;var l;if(now==='home'){if(l=labs.hero3d)l.draw(dt)}else if(now==='research'){if(l=labs.lab3d)l.draw(dt);drawNano(dt)}requestAnimationFrame(loop)});
 })();
 </script>
 </body>
